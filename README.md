@@ -1,4 +1,4 @@
-# 🚀 Star Citizen // Touch Panel (MFD v4.3)
+# 🚀 Star Citizen // Touch Panel (MFD v4)
 
 Ein browserbasiertes, touch-optimiertes Multi-Function-Display (MFD) für **Star Citizen** – mit optionaler **bidirektionaler Python-WebSocket-Bridge**, um Befehle vom Tablet/Browser an den Spiel-PC zu senden und physische Tastatureingaben live im Panel zu spiegeln.
 
@@ -79,7 +79,7 @@ Die Bridge lauscht auf `ws://0.0.0.0:8765` (Port `8765`).
 
 ---
 
-## ⚠️ Wichtige Hinweise zur aktuellen Bridge (`sc_bridge_2.py`)
+## ⚠️ Wichtige Hinweise zur aktuellen Bridge (`sc_bridge.py`)
 
 * **`SEND_TO_GAME = True`** ist in `sc_bridge_2.py` bereits aktiviert.
 * Die einfache Weiterleitung `pydirectinput.press(key.lower())` funktioniert zuverlässig für **Einzeltasten** (z. B. `U`, `I`, `N`, `K`, `L`, `H`, `J`).
@@ -89,7 +89,7 @@ Die Bridge lauscht auf `ws://0.0.0.0:8765` (Port `8765`).
 
 ---
 
-## 📲 Haptik-Tipp (Android / Lenovo Tab M9)
+## 📲 Haptik-Tipp (Android)
 
 * Über `http://<PC-IP>:8080` im **Chrome-Browser** öffnen (nicht über Dateimanager-Vorschauen).
 * In Android unter *Töne & Vibration* sicherstellen, dass Berührungsvibration aktiv ist und weder Energiesparmodus noch *Bitte nicht stören* blockieren.
