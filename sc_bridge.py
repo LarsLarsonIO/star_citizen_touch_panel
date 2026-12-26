@@ -2,9 +2,9 @@
 # Windows Hinweis: Für globale Tastaturerkennung in Spielen ggf. als Administrator ausführen.
 import asyncio, json, time, websockets
 import keyboard
-# import pydirectinput  # Optional für echte Tasteneingaben ins Spiel
+import pydirectinput  # Optional für echte Tasteneingaben ins Spiel
 
-SEND_TO_GAME = False      # Auf True setzen, wenn pydirectinput aktiv genutzt werden soll
+SEND_TO_GAME = True      # Auf True setzen, wenn pydirectinput aktiv genutzt werden soll
 CLIENTS = set()           # Alle verbundenen Tablets / Browser-Panels
 suppressed_keys = {}      # Anti-Echo-Sperre: { norm_key: Ablaufzeitpunkt }
 held_mods = set()         # Links/Rechts-Modifier Tracking
@@ -98,7 +98,7 @@ async def handler(ws):
             key = data.get("key", "")
             if key and SEND_TO_GAME:
                 suppress_key(key, 0.15)  # Echo für 150ms blockieren
-                # pydirectinput.press(key.lower())
+                pydirectinput.press(key.lower())
     finally:
         CLIENTS.discard(ws)
         print(f"Touch Panel getrennt. (Clients: {len(CLIENTS)})")
