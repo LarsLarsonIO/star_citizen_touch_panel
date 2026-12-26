@@ -49,7 +49,7 @@ python sc_bridge.py
 Die Bridge lauscht auf `ws://0.0.0.0:8765` (Port `8765`).
 
 ### 2. Touch Panel öffnen
-* **Lokal auf demselben PC:** `star_citizen_touch_panel_v4_3.html` im Browser öffnen.
+* **Lokal auf demselben PC:** `star_citizen_touch_panel_v4.html` im Browser öffnen.
 * **Auf einem Tablet im WLAN:** Einen kleinen HTTP-Server im Projektordner starten, damit Browser-APIs (wie WebSocket & Android-Vibration) zuverlässig arbeiten:
   ```bash
   python -m http.server 8080
@@ -81,7 +81,7 @@ Die Bridge lauscht auf `ws://0.0.0.0:8765` (Port `8765`).
 
 ## ⚠️ Wichtige Hinweise zur aktuellen Bridge (`sc_bridge.py`)
 
-* **`SEND_TO_GAME = True`** ist in `sc_bridge_2.py` bereits aktiviert.
+* **`SEND_TO_GAME = True`** ist in `sc_bridge.py` bereits aktiviert.
 * Die einfache Weiterleitung `pydirectinput.press(key.lower())` funktioniert zuverlässig für **Einzeltasten** (z. B. `U`, `I`, `N`, `K`, `L`, `H`, `J`).
 * **Kombinationen & Spezialwerte** wie `RALT+N`, `B (HOLD)`, `NUM 8`, Maustasten (`LMB`/`RMB`/`MMB`), `MACRO:...` oder der Sammelwert `F5/F6/F7` erfordern ein Mapping/Parsing in Python, da `pydirectinput.press()` sie nicht als einzelne Taste kennt.
 * **Anti-Loop-Schutz:** Die Bridge blockiert Echos über `suppressed_keys` (150 ms). Im Panel sollte die Option *„Lokale Tastatur auch an WebSocket senden“* auf dem Spiel-PC **ausgeschaltet** bleiben.
