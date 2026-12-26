@@ -44,7 +44,7 @@ Ein browserbasiertes, touch-optimiertes Multi-Function-Display (MFD) für **Star
 
 ### 1. Bridge auf dem Spiel-PC starten
 ```bash
-python sc_bridge_2.py
+python sc_bridge.py
 ```
 Die Bridge lauscht auf `ws://0.0.0.0:8765` (Port `8765`).
 
