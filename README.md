@@ -1,124 +1,105 @@
-# Star Citizen // Touch Panel (v4) & WebSocket Bridge
+# 🚀 Star Citizen // Touch Panel (MFD v4.3)
 
-Ein anpassbares, responsives **MFD-Touch-Panel (HTML5)** für Tablets und Zweitbildschirme in Kombination mit einer **Windows WebSocket-Bridge (`sc_bridge.py`)**, die echte DirectX/Scan-Code-Tastatureingaben an Star Citizen sendet.
-
----
-
-## Features
-
-### Touch Panel (`star_citizen_touch_panel_v4.html`)
-* **4 Hersteller-Themes:** Aegis (Blau), Drake (Amber), Anvil (Grün), Origin (Weiß/Blau) – inklusive editierbarem Schiffs-/Profilnamen.
-* **5 MFD-Tabs:**
-  * **FLUG & SCHIFF:** Energie, Triebwerke, Schilde, Waffen, Landegestell, VTOL, Türen, Licht, Cruise Control, Speed Limiter, SCM/NAV, Quantum-Antrieb, ATC, Aussteigen, Auto-Landung.
-  * **KAMPF & SCHUTZ:** Gegenmaßnahmen (Decoy/Noise), Raketen-Modus, Zielerfassung, sicherheitskritische **1,5s Hold-to-Confirm**-Buttons (Schleudersitz, Selbstzerstörung) sowie ein **interaktives 4-Quadranten-Schild-SVG**.
-  * **ENERGIE & TOOLS:** Interaktives **Energie-Dreieck** mit Slidern und Presets (Ausgeglichen, Kampf, Schild, Flucht) sowie Scanner-, Mining- & Salvage-Steuerung.
-  * **COMMS & SYSTEM:** MobiGlas, Starmap, ATC, Chat, VoIP, Kameras und Makros/Sequenzen.
-  * **KONFIG:** WebSocket-Verbindung, Layout Export/Import (JSON), Tastatur- & Haptik-Einstellungen.
-* **Editiermodus (EDIT):** Jede Taste (Label, Keybind, Command-ID, Typ: Toggle/Momentary/Hold, Farbe) lässt sich direkt im Browser anpassen und wird im `localStorage` gespeichert.
-* **Aktive-Tasten-Leiste & Live-Monitor:** Zeigt dauerhaft alle aktiven Toggles sowie die zuletzt gedrückte/gesendete Taste an.
-* **Android-Haptik & Cockpit-SFX:** Integrierte Web Audio API Soundeffekte und kalibrierte Vibration API-Profile (u. a. optimiert für ERM-Motoren wie beim Lenovo Tab M9).
-* **Tastatur-Steuerung & QWERTZ-Support:** Unterstützt physische Tastaturen (Modi: *Steuern*, *Nur hervorheben*, *Aus*), Tap-vs-Hold-Erkennung sowie Links-/Rechts-Modifier (`LALT`/`RALT`, `LCTRL`/`RCTRL`, `LSHIFT`/`RSHIFT`).
-
-### Python WebSocket Bridge (`sc_bridge.py`)
-* **Echte Scan-Codes (Win32 `SendInput`):** Wandelt Virtual-Key-Codes über `MapVirtualKeyW` layoutgerecht (inkl. QWERTZ `Y`/`Z`) in Hardware-Scan-Codes um, damit Star Citizen die Eingaben zuverlässig erkennt.
-* **Konfigurierbare Haltedauer (`hold_ms`):** Verhindert, dass das Spiel zu kurze 0-ms-Tastendrücke ignoriert (Sicherheitslimit über `MAX_HOLD_MS`).
-* **Testmodus (`DRY_RUN`):** Ermöglicht das gefahrlose Testen im Terminal ohne echte Tastatureingaben.
-* **Optionaler Zugriffsschutz:** Unterstützt ein optionales Token (`?token=...` oder im JSON-Payload).
-* **Sauberes Key-Tracking:** Referenzzählung für gehaltene Tasten verhindert hängende Tasten bei Verbindungsabbruch.
+Ein browserbasiertes, touch-optimiertes Multi-Function-Display (MFD) für **Star Citizen** – mit optionaler **bidirektionaler Python-WebSocket-Bridge**, um Befehle vom Tablet/Browser an den Spiel-PC zu senden und physische Tastatureingaben live im Panel zu spiegeln.
 
 ---
 
-## Voraussetzungen
+## ✨ Features
 
-* **PC (Windows 10/11)** für `sc_bridge.py` (Win32 API wird für echte Tasteneingaben benötigt; auf anderen Systemen startet das Skript automatisch im `DRY_RUN`-Modus).
-* **Python 3.10+**
-* Python-Paket `websockets`
-* Ein moderner Browser (Chrome/Edge/Firefox) auf dem PC oder einem Tablet im selben lokalen Netzwerk.
-
----
-
-## Installation & Start
-
-### 1. Repository herunterladen
-```bash
-git clone https://github.com/DEIN-BENUTZERNAME/DEIN-REPOSITORY.git
-cd DEIN-REPOSITORY
-```
-
-### 2. Abhängigkeiten installieren
-```bash
-pip install websockets
-```
-
-### 3. Bridge starten (`sc_bridge.py`)
-Öffne ein Terminal im Projektordner (**bei Bedarf als Administrator**, falls Star Citizen Eingaben eines normalen Benutzerkontos blockiert):
-
-```bash
-python sc_bridge.py
-```
-
-Standardmäßig lauscht die Bridge auf:
-```text
-ws://0.0.0.0:8765
-```
-
-> **Tipp:** Setze in `sc_bridge.py` zunächst `DRY_RUN = True`, um zu prüfen, ob die Befehle vom Tablet/Browser sauber ankommen, bevor du auf `DRY_RUN = False` umschaltest.
-
-### 4. Touch Panel öffnen
-* **Lokal auf demselben PC:** Öffne `star_citizen_touch_panel_v4.html` direkt im Browser und verbinde dich im Tab **KONFIG** mit `ws://localhost:8765`.
-* **Auf einem Tablet (Android/iPad) im WLAN:**
-  1. Finde die lokale IP-Adresse deines PCs heraus (z. B. mit `ipconfig` → `192.168.178.XX`).
-  2. Starte optional einen einfachen lokalen Webserver im Projektordner (empfohlen für Android-Haptik/Vibration API):
-     ```bash
-     python -m http.server 8080
-     ```
-  3. Öffne auf dem Tablet `http://192.168.178.XX:8080/star_citizen_touch_panel_v4.html`.
-  4. Stelle im Tab **KONFIG** die WebSocket-URL auf `ws://192.168.178.XX:8765` und tippe auf **VERBINDEN**.
-  5. Erlaube ggf. Port `8765` (und `8080`) in der Windows-Firewall für das **private Netzwerk**.
+* **4 Hersteller-Themes:** Aegis, Drake, Anvil & Origin (umschaltbar im Header)
+* **5 MFD-Bereiche (Tabs):**
+  * **FLUG & SCHIFF:** Energie/Systeme, Flugsteuerung, VTOL, Landegestell, Quantum, ATC, Auto-Landung
+  * **KAMPF & SCHUTZ:** Gegenmaßnahmen, Raketen, Zielerfassung, sicherheitskritische **1,5s Hold-to-Confirm**-Buttons (Schleudersitz, Selbstzerstörung) sowie ein **interaktives 4-Quadranten-Schild-SVG**
+  * **ENERGIE & TOOLS:** Interaktives **Energie-Dreieck (100% Summe)** mit Slidern & Presets (`AUSGEGLICHEN`, `KAMPF`, `SCHILD`, `FLUCHT`), Radar-Ping, Mining & Salvage
+  * **COMMS & SYSTEM:** MobiGlas, Starmap, Comms/ATC, Kamera, Chat & Makros
+  * **KONFIG:** WebSocket-Bridge, Tastatur-Modus, Haptik-Profil, Layout-Export/-Import (JSON)
+* **Aktive-Tasten-Leiste & Live-Input:** Zeigt alle aktiven Toggle-Buttons als klickbare Chips, live gedrückte Tasten und ein Übersichts-Modal zum gezielten Ausschalten.
+* **Editierbares Layout:** Im **EDIT**-Modus lassen sich Bezeichnung, Taste (inkl. **„AUFNEHMEN“-Funktion**), Command-ID, Aktionstyp und Farbe jedes Buttons anpassen. Änderungen werden automatisch im `localStorage` gespeichert.
+* **Tastatur-Modi:** Umschaltbar zwischen `STEUERN` (Toggles, Tap & Hold), `HERVORHEBEN` (nur live anzeigen) und `AUS` – inkl. QWERTZ (`Y`/`Z`), Links/Rechts-Modifier (`LALT`/`RALT`/`AltGr`) und `CTRL+1–5` Tab-Wechsel.
+* **Sound & Haptik:** Taktile Web-Audio-SFX sowie konfigurierbare Android-Vibration (Vibration API, abgestimmt auf u. a. Lenovo Tab M9 ERM-Motor).
 
 ---
 
-## Konfiguration (`sc_bridge.py`)
+## 📁 Dateien im Repository
 
-Die wichtigsten Einstellungen findest du direkt am Anfang der Datei:
-
-| Variable | Standard | Beschreibung |
-| :--- | :--- | :--- |
-| `HOST` | `"0.0.0.0"` | `"127.0.0.1"`, falls nur lokal auf demselben PC genutzt. |
-| `PORT` | `8765` | WebSocket-Port der Bridge. |
-| `TOKEN` | `""` | Optionales Passwort-Token (leer = kein Token erforderlich). |
-| `DEFAULT_HOLD_MS` | `150` | Standard-Haltedauer in Millisekunden. |
-| `MAX_HOLD_MS` | `5000` | Sicherheitslimit gegen hängende Tasten. |
-| `DRY_RUN` | `False` | `True` = nur im Terminal loggen, `False` = echte Eingaben senden. |
-
-Über `ACTION_MAP` kannst du Aktionsnamen direkt auf Tastenkombinationen und Haltedauern mappen (z. B. `"quantum": ("b", 600)`).
+| Datei | Beschreibung |
+| :--- | :--- |
+| `star_citizen_touch_panel_v4_3.html` | Eigenständige Web-App (HTML, Tailwind CDN, CSS & JS in einer Datei) |
+| `sc_bridge_2.py` | Bidirektionale Python-WebSocket-Bridge (`websockets`, `keyboard`, `pydirectinput`) |
 
 ---
 
-## Hinweis zur Kompatibilität (HTML ↔ Bridge)
+## 🛠️ Voraussetzungen
 
-Die in `star_citizen_touch_panel_v4.html` integrierte **Demo-Bridge im Tab KONFIG** und die eigenständige `sc_bridge.py` arbeiten mit leicht unterschiedlichen JSON-Schlüsseln:
-* `sc_bridge.py` erwartet z. B.:
-  ```json
-  { "action": "landing_gear", "keys": "n", "hold_ms": 150 }
+* **Python 3.9+** auf dem Spiel-PC
+* Abhängigkeiten installieren:
+  ```bash
+  pip install websockets keyboard pydirectinput
   ```
-* Das Touch Panel sendet standardmäßig u. a.:
-  ```json
-  { "action": "key", "id": "gear", "label": "Landegestell", "key": "N", "type": "toggle", "state": true }
-  ```
-
-Für eine direkte Verbindung zwischen `star_citizen_touch_panel_v4.html` und `sc_bridge.py` kannst du entweder die `ACTION_MAP` bzw. den JSON-Parser in `sc_bridge.py` an die `id`/`key`-Felder des Panels anpassen oder das im Tab **KONFIG** angezeigte Python-Snippet verwenden.
+* **Hinweis für Windows:** Starte die Eingabeaufforderung/PowerShell **als Administrator**, damit globale Tastaturerkennung und Eingaben in Spielen funktionieren.
 
 ---
 
-## Tastatur-Shortcuts im Panel
+## 🚀 Schnellstart
 
-* **CTRL + 1–5:** Zwischen den Tabs wechseln
-* **NUM 2 / 4 / 6 / 8:** Schild-Quadranten fokussieren
-* **NUM 5:** Schilde ausgleichen
-* **F5 / F6 / F7:** Energie (Waffen / Antriebe / Schilde) erhöhen
-* **F8:** Energie ausgleichen
-* **ESC:** Modals oder Editiermodus schließen
+### 1. Bridge auf dem Spiel-PC starten
+```bash
+python sc_bridge_2.py
+```
+Die Bridge lauscht auf `ws://0.0.0.0:8765` (Port `8765`).
+
+### 2. Touch Panel öffnen
+* **Lokal auf demselben PC:** `star_citizen_touch_panel_v4_3.html` im Browser öffnen.
+* **Auf einem Tablet im WLAN:** Einen kleinen HTTP-Server im Projektordner starten, damit Browser-APIs (wie WebSocket & Android-Vibration) zuverlässig arbeiten:
+  ```bash
+  python -m http.server 8080
+  ```
+  Dann auf dem Tablet im Browser `http://<PC-IP>:8080/star_citizen_touch_panel_v4_3.html` öffnen *(IP-Adresse am PC via `ipconfig` ermitteln)*.
+
+### 3. Verbinden
+1. Im Panel unten auf **KONFIG** wechseln.
+2. WebSocket-URL eintragen:
+   * Lokal: `ws://localhost:8765`
+   * Tablet im WLAN: `ws://<PC-IP>:8765`
+3. Auf **VERBINDEN** tippen. Das Status-Badge oben links wechselt von `DEMO` auf **`WS CONNECTED`**.
+4. *(Nur bei Tablet-Nutzung)* In der Windows Defender Firewall ggf. **TCP-Port `8765` (eingehend)** im privaten Netzwerk freigeben.
+
+---
+
+## ⌨️ Eingebaute Tastatur-Shortcuts
+
+| Taste(n) | Funktion |
+| :--- | :--- |
+| `CTRL + 1` bis `5` | Tab wechseln (`FLUG`, `KAMPF`, `ENERGIE`, `COMMS`, `KONFIG`) |
+| `ESC` | Modals oder Bearbeitungsmodus schließen |
+| `NUM 2 / 4 / 6 / 8` | Schild-Fokus auf Heck / Backbord / Steuerbord / Bug |
+| `NUM 5` | Schilde ausgleichen / Reset |
+| `F5 / F6 / F7` | Energie erhöhen: Waffen / Antriebe / Schilde |
+| `F8` | Energie-Preset „Ausgeglichen“ |
+
+---
+
+## ⚠️ Wichtige Hinweise zur aktuellen Bridge (`sc_bridge_2.py`)
+
+* **`SEND_TO_GAME = True`** ist in `sc_bridge_2.py` bereits aktiviert.
+* Die einfache Weiterleitung `pydirectinput.press(key.lower())` funktioniert zuverlässig für **Einzeltasten** (z. B. `U`, `I`, `N`, `K`, `L`, `H`, `J`).
+* **Kombinationen & Spezialwerte** wie `RALT+N`, `B (HOLD)`, `NUM 8`, Maustasten (`LMB`/`RMB`/`MMB`), `MACRO:...` oder der Sammelwert `F5/F6/F7` erfordern ein Mapping/Parsing in Python, da `pydirectinput.press()` sie nicht als einzelne Taste kennt.
+* **Anti-Loop-Schutz:** Die Bridge blockiert Echos über `suppressed_keys` (150 ms). Im Panel sollte die Option *„Lokale Tastatur auch an WebSocket senden“* auf dem Spiel-PC **ausgeschaltet** bleiben.
+* **Keybindings:** Alle Tasten-Labels im Panel sind editierbare Beispiele für die Standardbelegung von Star Citizen und können im **EDIT**-Modus frei angepasst werden.
+
+---
+
+## 📲 Haptik-Tipp (Android / Lenovo Tab M9)
+
+* Über `http://<PC-IP>:8080` im **Chrome-Browser** öffnen (nicht über Dateimanager-Vorschauen).
+* In Android unter *Töne & Vibration* sicherstellen, dass Berührungsvibration aktiv ist und weder Energiesparmodus noch *Bitte nicht stören* blockieren.
+* In **KONFIG → HAPTIK & ANDROID** ist das Profil **`Standard (ERM · Lenovo Tab M9)`** voreingestellt und kann direkt über die Test-Buttons geprüft werden.
+
+---
+
+## 📤 Layout sichern & teilen
+
+Unter **KONFIG → LAYOUT EXPORT / IMPORT** lässt sich die komplette Konfiguration (Buttons, Schiffsname, Theme, Energie/Schilde, Haptik- & Tastatur-Einstellungen) als `.json` exportieren, kopieren und wieder importieren.
 
 ---
 
