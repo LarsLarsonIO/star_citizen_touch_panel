@@ -24,7 +24,7 @@ Ein browserbasiertes, touch-optimiertes Multi-Function-Display (MFD) für **Star
 
 | Datei | Beschreibung |
 | :--- | :--- |
-| `star_citizen_touch_panel_v4_3.html` | Eigenständige Web-App (HTML, Tailwind CDN, CSS & JS in einer Datei) |
+| `star_citizen_touch_panel_v4.html` | Eigenständige Web-App (HTML, Tailwind CDN, CSS & JS in einer Datei) |
 | `sc_bridge_2.py` | Bidirektionale Python-WebSocket-Bridge (`websockets`, `keyboard`, `pydirectinput`) |
 
 ---
