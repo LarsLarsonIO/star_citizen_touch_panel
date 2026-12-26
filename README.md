@@ -54,7 +54,7 @@ Die Bridge lauscht auf `ws://0.0.0.0:8765` (Port `8765`).
   ```bash
   python -m http.server 8080
   ```
-  Dann auf dem Tablet im Browser `http://<PC-IP>:8080/star_citizen_touch_panel_v4_3.html` öffnen *(IP-Adresse am PC via `ipconfig` ermitteln)*.
+  Dann auf dem Tablet im Browser `http://<PC-IP>:8080/star_citizen_touch_panel_v4.html` öffnen *(IP-Adresse am PC via `ipconfig` ermitteln)*.
 
 ### 3. Verbinden
 1. Im Panel unten auf **KONFIG** wechseln.
